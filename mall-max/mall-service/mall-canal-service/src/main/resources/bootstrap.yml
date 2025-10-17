@@ -1,0 +1,27 @@
+server:
+  port: 8083
+spring:
+  config:
+    import: nacos:192.168.100.128:8848
+  application:
+    name: mall-canal
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        server-addr: 192.168.100.128:8848
+        username: nacos
+        password: nacos
+      discovery:
+        #Nacos的注册地址
+        server-addr: 192.168.100.128:8848
+#Canal配置
+canal:
+  server: 192.168.100.128:11111
+  destination: example
+#日志配置
+logging:
+  pattern:
+    console: "%msg%n"
+  level:
+    root: error

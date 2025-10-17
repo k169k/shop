@@ -1,0 +1,26 @@
+server:
+  port: 8087
+spring:
+  config:
+    import: nacos:${spring.application.name}.yaml
+  application:
+    name: mall-cart
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        server-addr: 192.168.100.128:8848
+        username: nacos
+        password: nacos
+      discovery:
+        #nacos注册地址
+        server-addr: 192.168.100.128:8848
+  data:
+    mongodb:
+      uri: mongodb://sh:123456@192.168.100.128:27017/mall
+  main:
+    allow-bean-definition-overriding: true
+#日志配置
+logging:
+  pattern:
+    console: "%msg%n"

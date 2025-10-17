@@ -1,0 +1,25 @@
+server:
+  port: 8084
+spring:
+  config:
+    import: nacos:192.168.100.128:8848
+  application:
+    name: mall-search
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        server-addr: 192.168.100.128:8848
+        username: nacos
+        password: nacos
+      discovery:
+        #Nacos的注册地址
+        server-addr: 192.168.100.128:8848
+  elasticsearch:
+    uris: 192.168.100.128:9200
+#日志配置
+logging:
+  pattern:
+    console: "%msg%n"
+  level:
+    root: error
